@@ -20,7 +20,7 @@ To update, press **F9**, replace the old executable with the latest download and
 
 | Control | What it does |
 | --- | --- |
-| **F8** | Pause or resume. The panel can move behind Roblox during Jobs and Bosses. Pause to bring it back. |
+| **F8** | Pause or resume. The panel can move behind Roblox during all four checks. Pause to bring it back. |
 | **F7** | Reset the rotation, saved job targets and completed boss lists. |
 | **F9** | Stop Bells and exit. |
 | **Scan now** | Request a fresh Presents check across the detected windows. |
@@ -29,8 +29,8 @@ To update, press **F9**, replace the old executable with the latest download and
 
 ## What happens on each turn
 
-1. **Presents** runs when due. Bells checks up to four slots, opens LARGE presents and clears STOLEN slots. It uses only the shortest readable MEDIUM countdown for that window. For example, MEDIUM at 12 minutes wins over MEDIUM at 28 minutes even if SMALL has 1 minute left. Bells schedules the check two seconds after the countdown ends and returns at the next available turn.
-2. **Bank** targets DEPOSIT ALL at 100B or more in ON HAND cash. Any readable amount below 100B ends the check, including money earned immediately after depositing. Unreadable balances are retried later.
+1. **Presents** runs when due. Bells checks up to four slots, opens LARGE presents and clears STOLEN slots. It uses only the shortest readable MEDIUM countdown for that window. For example, MEDIUM at 12 minutes wins over MEDIUM at 28 minutes even if SMALL has 1 minute left. Bells schedules the check two seconds after the countdown ends and returns at the next available turn. If the page times out or no gifts can be confirmed, Bells schedules a retry for that window in 45 seconds.
+2. **Bank** targets DEPOSIT ALL at 100B or more in ON HAND cash. Any readable amount below 100B ends the check, including money earned immediately after depositing. If the header is unreadable, Bells opens Bank to check ON HAND directly. It can count clearly separated digits and comma groups without OCR. Unreadable balances are retried later.
 3. **Jobs** starts when the orange ENERGY bar says FULL. Bells verifies the DO JOB text before each click and focuses on one unfinished job per window until all three medals are earned. READY IN or insufficient energy ends the current attempt. If the result stays unclear, Bells saves the title and retries on a later turn.
 4. **Bosses** requires a readable level of 180 or higher. If the purple 2X badge is active in the header, Bells goes straight to BOSSES. Otherwise it opens SAFEHOUSE and scrolls the main page to find the 90-minute 2X EXP card. A locked card skips combat for that turn. Bells moves the cursor slightly inside the button and rechecks the EXP arrow, label and CLAIM text before pressing. It stays on the same account when it clicks CLAIM and waits for either CLAIMED or the purple 2X badge before combat. If confirmation fails, it pauses on that window for review. If already claimed, it goes straight to BOSSES. It skips DONE TODAY rows, works from the top through Most Wanted and stays on that account until HOSPITAL or the end of the list.
 
@@ -53,5 +53,3 @@ Use a private channel. Paste its webhook URL into Bells, click **Test Discord (t
 ## Build from source
 
 Extract `BellsSource.zip` and keep the PNG templates beside `MacroSuite.cs`. Open PowerShell in that folder and run `.\BuildSuite.ps1`. The script uses the 64-bit .NET Framework compiler and Windows metadata to create `Bells.exe` in the same folder.
-
-
