@@ -32,7 +32,7 @@ To update, press **F9**, replace the old executable with the latest download and
 1. **Presents** runs when due. Bells checks up to four slots, opens LARGE presents and clears STOLEN slots. It uses only the shortest readable MEDIUM countdown for that window. For example, MEDIUM at 12 minutes wins over MEDIUM at 28 minutes even if SMALL has 1 minute left. Bells schedules the check two seconds after the countdown ends and returns at the next available turn.
 2. **Bank** targets DEPOSIT ALL at 100B or more in ON HAND cash. Any readable amount below 100B ends the check, including money earned immediately after depositing. Unreadable balances are retried later.
 3. **Jobs** starts when the orange ENERGY bar says FULL. Bells verifies the DO JOB text before each click and focuses on one unfinished job per window until all three medals are earned. READY IN or insufficient energy ends the current attempt. If the result stays unclear, Bells saves the title and retries on a later turn.
-4. **Bosses** requires a readable level of 180 or higher. If the purple 2X badge is active in the header, Bells goes straight to BOSSES. Otherwise it opens SAFEHOUSE and scrolls the main page to find the 90-minute 2X EXP card. A locked card skips combat for that turn. Bells stays on the same account when it clicks CLAIM and waits for either CLAIMED or the purple 2X badge before combat. If confirmation fails, it pauses on that window for review. If already claimed, it goes straight to BOSSES. It skips DONE TODAY rows, works from the top through Most Wanted and stays on that account until HOSPITAL or the end of the list.
+4. **Bosses** requires a readable level of 180 or higher. If the purple 2X badge is active in the header, Bells goes straight to BOSSES. Otherwise it opens SAFEHOUSE and scrolls the main page to find the 90-minute 2X EXP card. A locked card skips combat for that turn. Bells moves the cursor slightly inside the button and rechecks the EXP arrow, label and CLAIM text before pressing. It stays on the same account when it clicks CLAIM and waits for either CLAIMED or the purple 2X badge before combat. If confirmation fails, it pauses on that window for review. If already claimed, it goes straight to BOSSES. It skips DONE TODAY rows, works from the top through Most Wanted and stays on that account until HOSPITAL or the end of the list.
 
 After 14 minutes without a macro click in a window, Bells may click a blank area of the game header when it can verify the target. Disconnections are still possible.
 
@@ -53,4 +53,5 @@ Use a private channel. Paste its webhook URL into Bells, click **Test Discord (t
 ## Build from source
 
 Extract `BellsSource.zip` and keep the PNG templates beside `MacroSuite.cs`. Open PowerShell in that folder and run `.\BuildSuite.ps1`. The script uses the 64-bit .NET Framework compiler and Windows metadata to create `Bells.exe` in the same folder.
+
 
