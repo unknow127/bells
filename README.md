@@ -1,6 +1,6 @@
 # Bells
 
-Bells is a Windows macro that reads the Roblox game screen and controls the mouse. It checks Presents, Bank and Jobs one account at a time.
+Bells is a Windows macro that reads the Roblox game screen and controls the mouse. It checks Presents, Bank, Jobs and Fight one account at a time.
 
 **Using two accounts?** Open each account in its own Roblox Player window and run **one copy of Bells**. Bells detects the windows automatically. You do not need six accounts or an account-count setting.
 
@@ -10,7 +10,7 @@ Bells is a Windows macro that reads the Roblox game screen and controls the mous
 
 1. Use Windows 10 or 11 with English text recognition (OCR) installed. Keep the game interface in English.
 2. Load the game in both Roblox Player windows. Close any other Roblox sessions you don't want Bells to control. Use large or maximized windows so the sidebar and action buttons are fully visible.
-3. Run `Bells.exe` once. All three tasks are enabled by default. Uncheck any you want to skip.
+3. Run `Bells.exe` once. All four tasks are enabled by default. Uncheck any you want to skip.
 4. Bring the Roblox window you want checked first to the front. Let Bells move the mouse. Press **F8** before using the mouse yourself.
 5. Look for **window 1 of 2** and **window 2 of 2** in the status line. Each window has its own present timer and saved job. A due present can change which window goes next.
 
@@ -20,7 +20,7 @@ To update, press **F9**, replace the old executable with the latest download and
 
 | Control | What it does |
 | --- | --- |
-| **F8** | Pause or resume. The panel can move behind Roblox during all three checks. Pause to bring it back. |
+| **F8** | Pause or resume. The panel can move behind Roblox during all four checks. Pause to bring it back. |
 | **F7** | Reset the rotation and saved job targets. |
 | **F9** | Stop Bells and exit. |
 | **Scan now** | Request a fresh Presents check across the detected windows. |
@@ -33,7 +33,9 @@ To update, press **F9**, replace the old executable with the latest download and
 2. **Bank** targets DEPOSIT ALL at 100B or more in ON HAND cash. Any readable amount below 100B ends the check, including money earned immediately after depositing. If the header is unreadable, Bells opens Bank to check ON HAND directly. It can count clearly separated digits and comma groups without OCR. Unreadable balances are retried later.
 3. **Jobs** starts when the orange ENERGY bar says FULL. Bells verifies the DO JOB text before each click and focuses on one unfinished job per window until all three medals are earned. READY IN or insufficient energy ends the current attempt. If the result stays unclear, Bells saves the title and retries on a later turn.
 
-After 14 minutes without a macro click in a window, Bells may click a blank area of the game header when it can verify the target. Disconnections are still possible.
+4. **Fight** runs only between checks. With Fight enabled, Bells checks Bank and Jobs again 30 seconds after a window finishes its turn. A due present takes first place. Bells avoids starting fights in the last six seconds before a scheduled scan and closes an open result before switching. It selects visible ATTACK rows from the top, skips WAIT and unreadable opponents, and keeps a 30-second cooldown per opponent per window after the result closes. It uses TAP TO SKIP and DONE and ignores ATTACK BACK. Turn Fight off to stop new fights. Do not run the standalone Auto Fight at the same time.
+
+With Fight off, Bells may click a verified blank area of the header after 14 minutes without a macro click. Disconnections are still possible.
 
 ## Optional Discord reports
 
@@ -50,5 +52,4 @@ Use a private channel. Paste its webhook URL into Bells, click **Test Discord (t
 
 ## Build from source
 
-Extract `BellsSource.zip` and keep the PNG templates beside `MacroSuite.cs`. Open PowerShell in that folder and run `.\BuildSuite.ps1`. The script uses the 64-bit .NET Framework compiler and Windows metadata to create `Bells.exe` in the same folder.
-
+Extract `BellsSource.zip` and keep the PNG templates beside `MacroSuite.cs` and `Fight.cs`. Open PowerShell in that folder and run `.\BuildSuite.ps1`. The script uses the 64-bit .NET Framework compiler and Windows metadata to create `Bells.exe` in the same folder.
