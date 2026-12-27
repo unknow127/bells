@@ -7,7 +7,7 @@ Bells checks Roblox windows one at a time on Windows. This build focuses on Pres
 1. Download [Bells.exe](https://github.com/unknow127/bells/raw/refs/heads/main/Bells.exe). Open one Roblox window per account. Two accounts work, too.
 2. Join a public server with the event available. Use a consistent game size, leave the account name and event dock visible and close overlays. English text recognition in Windows is needed for names and countdowns.
 3. Launch Bells. If it waits for Roblox, bring a game window forward or press **Resume switch**. Leave the mouse free while it scans.
-4. Bells tries to read every window's displayed name before collecting anything. It then checks each tree. An unreadable name gets a window number and another attempt during the gift scan.
+4. Bells tries to read every window's displayed name before collecting anything. It then checks each tree. Bells checks two separate captures for matching names, ignoring capitalization. An unreadable name gets a window number and another attempt during the gift scan. Use **Scan now** to refresh names and timers.
 
 ## Read the dashboard
 
@@ -18,9 +18,13 @@ Each row belongs to a Roblox window for this session. The name comes from the ga
 | Pending or Scanning | Waiting for a tree check or checking it now |
 | LARGE | Earliest readable MEDIUM countdown for this window |
 | Scan | Routine check when no MEDIUM timer was read |
-| Retry | Another check is needed |
+| Switch or Focus | The window did not come forward or lost focus |
+| Page or Tree | Bells could not confirm the Presents page or visible gifts |
+| Timer | At least one MEDIUM countdown could not be verified |
+| Action | OPEN or CLEAR still needs confirmation |
+| Recheck | Waiting for a due LARGE to appear |
 
-Bells can finish a full tree check in one frame when no action is needed. Partial trees get a second look. If no MEDIUM countdown is readable on a tree with MEDIUM gifts, Bells retries briefly and checks again after 45 seconds. Bells ignores SMALL countdowns. With MEDIUM timers of 7m 07s and 49m 27s it returns in 7m 07s. A due MEDIUM takes priority at the next window selection. Bells checks the tree again before acting, opens LARGE gifts and clears STOLEN slots. After each confirmed opening, Bells immediately captures the same tree again and refreshes the next MEDIUM countdown before switching windows. **Opened** and **Cleared** count confirmed actions per window since launch or reset. A zero alone does not mean the tree has been checked.
+Bells can finish a full tree check in one frame when no action is needed. Partial trees get a second look. Bells compares multiple reads of each MEDIUM timer. If a timer stays unclear, it checks again in 45 seconds, or 10 seconds just after collection. Hover over a row for its latest scan detail. Bells ignores SMALL countdowns. With MEDIUM timers of 7m 07s and 49m 27s it returns in 7m 07s. A due MEDIUM takes priority at the next window selection. Bells checks the tree again before acting, opens LARGE gifts and clears STOLEN slots. After each confirmed opening, Bells immediately captures the same tree again and refreshes the next MEDIUM countdown before switching windows. **Opened** and **Cleared** count confirmed actions per window since launch or reset. A zero alone does not mean the tree has been checked.
 
 The fallback interval defaults to 20 minutes. During long waits Bells may switch windows for an idle click. Keep other apps and overlays away from the game while it runs.
 
@@ -37,6 +41,7 @@ Click **Discord +** to expand the compact window. Enter a private webhook URL fo
 ## Build from source
 
 Extract [BellsSource.zip](https://github.com/unknow127/bells/raw/refs/heads/main/BellsSource.zip) to a folder on 64-bit Windows. Open PowerShell there and run `.\BuildSuite.ps1`. The script uses the Windows .NET Framework compiler and Windows Runtime metadata to create Bells.exe.
+
 
 
 
