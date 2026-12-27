@@ -20,7 +20,7 @@ Each row belongs to a Roblox window for this session. The name comes from the ga
 | Scan | Routine check when no MEDIUM timer was read |
 | Retry | Another check is needed |
 
-Bells ignores SMALL countdowns. With MEDIUM timers of 7m 07s and 49m 27s it returns in 7m 07s. A due MEDIUM takes priority at the next window selection. Bells checks the tree again before acting, opens LARGE gifts and clears STOLEN slots. After each confirmed opening, Bells immediately captures the same tree again and refreshes the next MEDIUM countdown before switching windows. **Opened** and **Cleared** count confirmed actions per window since launch or reset. A zero alone does not mean the tree has been checked.
+Bells can finish a full tree check in one frame when no action is needed. Partial trees get a second look. If no MEDIUM countdown is readable on a tree with MEDIUM gifts, Bells retries briefly and checks again after 45 seconds. Bells ignores SMALL countdowns. With MEDIUM timers of 7m 07s and 49m 27s it returns in 7m 07s. A due MEDIUM takes priority at the next window selection. Bells checks the tree again before acting, opens LARGE gifts and clears STOLEN slots. After each confirmed opening, Bells immediately captures the same tree again and refreshes the next MEDIUM countdown before switching windows. **Opened** and **Cleared** count confirmed actions per window since launch or reset. A zero alone does not mean the tree has been checked.
 
 The fallback interval defaults to 20 minutes. During long waits Bells may switch windows for an idle click. Keep other apps and overlays away from the game while it runs.
 
@@ -37,5 +37,6 @@ Click **Discord +** to expand the compact window. Enter a private webhook URL fo
 ## Build from source
 
 Extract [BellsSource.zip](https://github.com/unknow127/bells/raw/refs/heads/main/BellsSource.zip) to a folder on 64-bit Windows. Open PowerShell there and run `.\BuildSuite.ps1`. The script uses the Windows .NET Framework compiler and Windows Runtime metadata to create Bells.exe.
+
 
 
