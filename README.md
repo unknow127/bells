@@ -1,6 +1,6 @@
-# Bells | Presents, Bank, Jobs and Fight
+# Bells | Presents and Bank
 
-Bells checks Roblox windows one at a time on Windows. All four tasks start enabled. Uncheck any task to skip it. Bosses and 2X EXP are excluded.
+Bells checks Roblox windows one at a time on Windows. Presents and Bank start enabled. Uncheck either task to skip it.
 
 ## Start
 
@@ -11,12 +11,10 @@ Bells checks Roblox windows one at a time on Windows. All four tasks start enabl
 
 ## Task order
 
-1. **Presents** takes priority. Bells checks each tree at startup and returns when its timer is due. A due check can interrupt Jobs between clicks. Bells keeps the job target for that window.
+1. **Presents** takes priority. Bells checks each tree at startup. A failed check retries in 20 seconds, or 10 seconds for a due MEDIUM. An earlier verified timer takes precedence.
 2. **Bank** checks ON HAND cash. At 200B or above it verifies DEPOSIT ALL and looks for two readings below 200B after clicking. Unreadable amounts are retried on a later turn.
-3. **Jobs** starts when the orange ENERGY bar reads FULL. Bells focuses on one unfinished job per window until it has three medals. A cooldown or insufficient energy ends the current attempt.
-4. **Fight** runs when the other checks are waiting. Bells skips opponents on a 30-second cooldown and avoids starting new fights within six seconds of a scheduled present check. It finishes an active fight first. Keep the standalone AutoFight app closed.
 
-Bank and Jobs are scheduled again 30 seconds after that window finishes its turn. Pausing with F8 brings the controls back while Bells is behind Roblox. F7 also clears saved jobs and opponent history.
+Bank checks repeat every 30 seconds per window. Bells holds off starting a bank turn when a gift is due within three seconds. A deposit already in progress can finish verification. F8 pauses Bells and brings the controls back.
 
 ## Read the dashboard
 
@@ -35,7 +33,7 @@ Each row belongs to a Roblox window for this session. The name comes from the ga
 
 Bells can finish a full tree check in one frame when no action is needed. Partial trees get a second look. Bells compares multiple reads of each MEDIUM timer. If one timer stays unclear, Bells keeps the earliest verified deadline visible as LARGE. It schedules another check in 30 seconds, or 10 seconds just after collection. An earlier verified deadline always comes first. Hover over a row for its latest scan detail. Bells ignores SMALL countdowns. With MEDIUM timers of 7m 07s and 49m 27s it returns in 7m 07s. A due MEDIUM takes priority at the next window selection. Bells checks the tree again before acting, opens LARGE gifts and clears STOLEN slots. After each confirmed opening, Bells immediately captures the same tree again and refreshes the next MEDIUM countdown before switching windows. **Opened** and **Cleared** count confirmed actions per window since launch or reset. A zero alone does not mean the tree has been checked.
 
-The fallback interval defaults to 20 minutes. During long waits Bells may switch windows for an idle click. Keep other apps and overlays away from the game while it runs.
+The fallback interval defaults to 20 minutes. Bells waits without clicking when neither task is due.
 
 ## Controls
 
