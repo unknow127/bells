@@ -7,7 +7,7 @@ Bells checks Roblox windows one at a time on Windows. All four tasks start enabl
 1. Download [Bells.exe](https://github.com/unknow127/bells/raw/refs/heads/main/Bells.exe). Open one Roblox window per account. Two accounts work, too.
 2. Join a public server with the event available. Use a consistent game size, leave the account name and event dock visible and close overlays. English text recognition in Windows is needed for names and countdowns.
 3. Launch Bells. If it waits for Roblox, bring a game window forward or press **Resume switch**. Leave the mouse free while it scans.
-4. Bells tries to read every window's displayed name before collecting anything. It then checks each tree. Bells checks two separate captures for matching names, ignoring capitalization. An unreadable name gets a window number and another attempt during the gift scan. Use **Scan now** to refresh names and timers.
+4. Bells tries to read every window's displayed name before collecting anything. It then checks each tree. At the start of each due scan, Bells clicks the visible PRESENTS row even if highlighted, verifies the page and retries if no gifts appear. Bells checks two separate captures for matching names, ignoring capitalization. An unreadable name gets a window number and another attempt during the gift scan. Use **Scan now** to refresh names and timers.
 
 ## Task order
 
