@@ -1,6 +1,6 @@
-# Bells | Presents
+# Bells | Presents, Bank, Jobs and Fight
 
-Bells checks Roblox windows one at a time on Windows. This build focuses on Presents. Jobs, banking, fights and bosses are set aside.
+Bells checks Roblox windows one at a time on Windows. All four tasks start enabled. Uncheck any task to skip it. Bosses and 2X EXP are excluded.
 
 ## Start
 
@@ -8,6 +8,15 @@ Bells checks Roblox windows one at a time on Windows. This build focuses on Pres
 2. Join a public server with the event available. Use a consistent game size, leave the account name and event dock visible and close overlays. English text recognition in Windows is needed for names and countdowns.
 3. Launch Bells. If it waits for Roblox, bring a game window forward or press **Resume switch**. Leave the mouse free while it scans.
 4. Bells tries to read every window's displayed name before collecting anything. It then checks each tree. Bells checks two separate captures for matching names, ignoring capitalization. An unreadable name gets a window number and another attempt during the gift scan. Use **Scan now** to refresh names and timers.
+
+## Task order
+
+1. **Presents** takes priority. Bells checks each tree at startup and returns when its timer is due. A due check can interrupt Jobs between clicks. Bells keeps the job target for that window.
+2. **Bank** checks ON HAND cash. At 200B or above it verifies DEPOSIT ALL and looks for two readings below 200B after clicking. Unreadable amounts are retried on a later turn.
+3. **Jobs** starts when the orange ENERGY bar reads FULL. Bells focuses on one unfinished job per window until it has three medals. A cooldown or insufficient energy ends the current attempt.
+4. **Fight** runs when the other checks are waiting. Bells skips opponents on a 30-second cooldown and avoids starting new fights within six seconds of a scheduled present check. It finishes an active fight first. Keep the standalone AutoFight app closed.
+
+Bank and Jobs are scheduled again 30 seconds after that window finishes its turn. Pausing with F8 brings the controls back while Bells is behind Roblox. F7 also clears saved jobs and opponent history.
 
 ## Read the dashboard
 
@@ -41,6 +50,7 @@ Click **Discord +** to expand the compact window. Enter a private webhook URL fo
 ## Build from source
 
 Extract [BellsSource.zip](https://github.com/unknow127/bells/raw/refs/heads/main/BellsSource.zip) to a folder on 64-bit Windows. Open PowerShell there and run `.\BuildSuite.ps1`. The script uses the Windows .NET Framework compiler and Windows Runtime metadata to create Bells.exe.
+
 
 
 
