@@ -12,7 +12,7 @@ Bells checks Roblox windows one at a time on Windows. All four tasks start enabl
 ## Task order
 
 1. **Presents** takes priority. Bells checks each tree at startup and returns when its timer is due. After a failed scan the account gets a quick second attempt before Bank. A pending OPEN or CLEAR keeps lower tasks on hold for that window. A due check can interrupt Jobs between clicks. Bells keeps the job target for that window.
-2. **Bank** checks ON HAND cash. At 200B or above it verifies DEPOSIT ALL and looks for two readings below 200B after clicking. The header can round up. The exact ON HAND amount must reach 200,000,000,000. An unconfirmed bank check retries after 10 seconds before Jobs or Fight on that window.
+2. **Bank** checks ON HAND cash. At 200B or above it verifies DEPOSIT ALL and looks for two readings below 200B after clicking. The header can round up. The exact ON HAND amount must reach 200,000,000,000. Bells waits for the panel to load and verifies ON HAND twice below the threshold before leaving. A sidebar click alone never counts as a deposit. An unconfirmed bank check retries after 10 seconds before Jobs or Fight on that window.
 3. **Jobs** starts when the orange ENERGY bar reads FULL. Bells focuses on one unfinished job per window until it has three medals. A cooldown or insufficient energy ends the current attempt.
 4. **Fight** runs when the other checks are waiting. Bells skips opponents on a 30-second cooldown and avoids starting new fights within six seconds of a scheduled present check. It finishes an active fight first. Keep the standalone AutoFight app closed.
 
