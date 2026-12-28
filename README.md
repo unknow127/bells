@@ -16,9 +16,11 @@ Bells checks Roblox windows one at a time on Windows. All four tasks start enabl
 3. **Jobs** starts when the orange ENERGY bar reads FULL. Bells focuses on one unfinished job per window until it has three medals. A cooldown or insufficient energy ends the current attempt.
 4. **Fight** runs when the other checks are waiting. Bells skips opponents on a 30-second cooldown and avoids starting new fights within six seconds of a scheduled present check. It finishes an active fight first. Keep the standalone AutoFight app closed.
 
-Bank and Jobs are scheduled again 30 seconds after that window finishes its turn. Pausing with F8 brings the controls back while Bells is behind Roblox. F7 also clears saved jobs and opponent history.
+After a tree check, Bells checks cash on that window before rotating unless a verified gift is imminent or a tree retry or action is pending. It reuses a confirmed result for up to 20 seconds before Jobs. Bank and Jobs are scheduled again 30 seconds after that window finishes its turn. Pausing with F8 brings the controls back while Bells is behind Roblox. F7 also clears saved jobs and opponent history.
 
 ## Read the dashboard
+
+**Cash** shows the last reading per window. Two matching header readings below 200B allow Bells to move on. If readings disagree or the header reaches 200B, Bells checks the exact ON HAND value on the bank panel. **Banked** means the balance was verified below 200B after a deposit. **Retry** means the check was inconclusive. Hover over the row for the latest bank status and time.
 
 Each row belongs to a Roblox window for this session. The name comes from the game header and may differ from the login name. Text recognition can misread letters. Window numbers can shift if a window closes. Reset after changing accounts inside the same window.
 
